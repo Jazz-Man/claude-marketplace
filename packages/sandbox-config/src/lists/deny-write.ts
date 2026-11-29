@@ -274,12 +274,13 @@ const memoryPaths = [
 const writeToGitFolder = [
   "config",
   "hooks",
-  // "index",
-  // "index.lock",
-  // "worktrees/*/index",
-  // "worktrees/*/index.lock",
-  // "modules/*/index",
-  // "modules/*/index.lock",
+  "refs/heads",
+  "modules/*/refs/heads",
+  "modules/*/config",
+  "modules/*/config.lock",
+  "modules/*/hooks",
+  "modules/*/HEAD",
+  "modules/*/HEAD.lock",
 ].map((folder) => `/**/.git/${folder}`);
 
 export const denyWrite = unique([
