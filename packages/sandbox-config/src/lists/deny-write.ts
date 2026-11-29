@@ -183,8 +183,6 @@ const macOSDirs = [
   "~/Desktop",
 ];
 
-const gitConfigWriteOnly = ["~/.gitconfig*"];
-
 const configWriteOnly = [".gitmodules", ".mcp.json", ".lsp.json"].flatMap(
   bothForms,
 );
@@ -273,6 +271,10 @@ const memoryPaths = [
   ".claude/agent-memory-local",
 ];
 
+const writeToGitFolder = ["config", "hooks"].map(
+  (folder) => `/**/.git/${folder}`,
+);
+
 export const denyWrite = unique([
   ...keySuffixes.flatMap((suffix) => bothForms(`*.${suffix}`)),
   ...keyNames.flatMap(bothForms),
@@ -285,11 +287,12 @@ export const denyWrite = unique([
   ...secretStateDirs,
   ...cloudStateDirs,
   ...macOSDirs,
-  ...gitConfigWriteOnly,
   ...configWriteOnly,
   ...dependencyWriteOnly,
   ...managerStateDirs,
   ...systemWriteOnly,
   ...memoryPaths,
-  "/**/.git",
+  ...writeToGitFolder,
+  "~/.gitconfig*",
+  "~/.ollama/**",
 ]);
