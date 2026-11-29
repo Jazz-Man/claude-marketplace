@@ -1,6 +1,7 @@
 // import { denyRead } from "./deny-read.ts";
-// import { denyWrite } from "./deny-write.ts";
-import { pathsToRules, unique } from "../utils.ts";
+
+import { pathsToRules, toReadEditRulePath, unique } from "../utils.ts";
+import { denyWrite } from "./deny-write.ts";
 
 const gitWriteCommands = [
   "add",
@@ -41,9 +42,9 @@ const ollamaModelCommands = [
 ].map((cmd) => `ollama ${cmd}*`);
 
 export const permissionDeny = unique([
-  // ...pathsToRules(denyRead, "Read"),
-  // ...pathsToRules(denyWrite, "Edit"),
-  // ...pathsToRules(["~/.ollama/**"], "Edit"),
+  // ...pathsToRules(denyRead.map(toReadEditRulePath), "Read"),
+  ...pathsToRules(denyWrite.map(toReadEditRulePath), "Edit"),
+  ...pathsToRules(["**/.git/**"].map(toReadEditRulePath), "Edit"),
   ...pathsToRules(gitWriteCommands, "Bash"),
   ...pathsToRules(disableCommands, "Bash"),
   ...pathsToRules(ollamaModelCommands, "Bash"),

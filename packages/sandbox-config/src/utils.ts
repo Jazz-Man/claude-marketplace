@@ -10,6 +10,19 @@ export const unique = (items: readonly string[]): string[] => [
 export const pathsToRules = (paths: readonly string[], ...tools: string[]) =>
   tools.flatMap((tool) => paths.map((path) => `${tool}(${path})`));
 
+// In user settings a Read or Edit rule anchors one leading slash at ~/.claude
+// and a bare `**/` at the working directory. Only a `//` prefix names the
+// absolute path that the same entry means in the sandbox lists.
+export const toReadEditRulePath = (path: string): string => {
+  if (path.startsWith("/")) {
+    return `/${path}`;
+  }
+  if (path.startsWith("**/")) {
+    return `//${path}`;
+  }
+  return path;
+};
+
 export const dependencyMemoryFiles = ({
   cacheRoots,
   dirs,

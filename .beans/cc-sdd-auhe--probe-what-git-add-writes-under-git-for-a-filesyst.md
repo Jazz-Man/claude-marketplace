@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T11:09:44Z
-updated_at: 2026-11-29T14:31:01Z
+updated_at: 2026-11-29T14:41:29Z
 ---
 
 Investigate which paths inside .git/ the git add command creates, rewrites or removes (persistent changes and transient lock/temp files), per add variant, so that add can be blocked through sandbox.filesystem.denyWrite alone. Scratch repo only; .git/config and .git/hooks are never written.
@@ -260,3 +260,22 @@ Retest under the owner's new entries `.git/refs/tags`, `.git/refs/replace`, `.gi
 - Not denied: `refs/notes` (`git notes`).
 
 Leftovers: `$TMPDIR/refs-fixture.{LplEHv,LqLwUW,nuWNH0}`.
+
+## Notes — Edit and Write tools
+
+The owner added 13 `Edit(...)` deny rules with the sandbox path strings (`/**/.git/config`, ...). In user settings a single leading slash anchors a Read/Edit rule at `~/.claude/` (permissions.md, "Where a pattern anchors"), so they protect only files under `~/.claude/`.
+
+Probe: Edit with a string that does not exist in the file, so nothing can change.
+
+- This repository: `.git/config`, `.git/refs/heads/develop`, `.git/packed-refs`, `.git/hooks/applypatch-msg.sample` — the tool ran and failed on the missing string: not protected.
+- `~/.claude/plugins/marketplaces/lightpanda/.git/config` — "File is in a directory that is denied by your permission settings".
+
+`Edit(...)` rules do cover the Write tool: a Write of `~/.ollama/zz-sandbox-probe.txt` was denied by the existing `Edit(~/.ollama/**)`.
+
+Fix: write the paths with a double slash, `Edit(//**/.git/config)` and so on, or one blanket rule `Edit(//**/.git/**)`. Not in the Edit list at all: `.gitmodules` and `~/.gitconfig*`.
+
+Retest after the owner regenerated the settings: `denyWrite` is now mirrored into `Edit(...)` rules, the git ones as `Edit(**/.git/config)` and so on.
+
+- In this repository, Edit with a missing string on `.git/config`, `.git/refs/heads/develop`, `.git/packed-refs`, `.git/hooks/applypatch-msg.sample`: "File is in a directory that is denied by your permission settings".
+- Write of a new `.git/modules/edit-probe/config` and of `.gitmodules`: denied as well.
+- Not covered: a `.git/packed-refs` outside the working directory (`$TMPDIR/refs-fixture.LplEHv`) — the tool ran; `.git/HEAD` (not in the list); `/etc/hosts` — `Edit(/etc)` and the other single-slash system entries still anchor at `~/.claude/`.

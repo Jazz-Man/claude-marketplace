@@ -285,7 +285,7 @@ const writeToGitFolder = [
   "modules/*/HEAD.lock",
   "packed-refs",
   "packed-refs.lock",
-].map((folder) => `/**/.git/${folder}`);
+].map((folder) => `**/.git/${folder}`);
 
 export const denyWrite = unique([
   ...keySuffixes.flatMap((suffix) => bothForms(`*.${suffix}`)),
