@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T11:09:44Z
-updated_at: 2026-11-29T11:16:35Z
+updated_at: 2026-11-29T11:32:09Z
 ---
 
 Investigate which paths inside .git/ the git add command creates, rewrites or removes (persistent changes and transient lock/temp files), per add variant, so that add can be blocked through sandbox.filesystem.denyWrite alone. Scratch repo only; .git/config and .git/hooks are never written.
@@ -39,3 +39,23 @@ Minimum deny for add: `.git/index` and `.git/index.lock`; plus `worktrees/*/inde
 Recorded for the next step: one initial `git commit` wrote `COMMIT_EDITMSG`, `index`, `logs/HEAD`, `logs/refs/heads/main`, `refs/heads/main`, a tree object and a commit object.
 
 Scratch: `$TMPDIR/git-add-probe.4zZktk`, tools `$TMPDIR/git-add-tools.3LOXKy` (kept for commit and push).
+
+## Notes — rollback under the live deny
+
+The deny entries went live at 13:28: `.git/index`, `.git/index.lock`, `worktrees/*/index(.lock)`, `modules/*/index(.lock)`.
+
+This repository, the test lines in `README.md`:
+
+- `git restore README.md` and `git checkout -- README.md` die with `Unable to create '.git/index.lock': Operation not permitted`, exit 128; the file is left as it was.
+- `git checkout-index -f -- README.md` restores it: exit 0, byte-identical to HEAD, no stale lock.
+
+Scratch repo, same live deny:
+
+- Work: `git diff -- <path> | git apply -R`, `git show HEAD:<path> > <path>` (shell redirect), `git clean -f <untracked path>`, `git checkout-index -f -- <deleted tracked path>`.
+- Die at the lock and change nothing under `.git`: `git stash push`, `git reset --hard`, `git checkout HEAD -- <path>`, `git restore <deleted tracked path>`.
+
+No skill, rule or hook text under `plugins/` or `.claude/` tells an agent to run a rollback command; the only mentions are in the global `git-readonly.md`.
+
+`checkout-index` restores from the index, not from HEAD. The two are the same file content while nothing can be staged inside the sandbox; for the committed version regardless of the index: `git show HEAD:<path> > <path>`.
+
+Consequence for the remaining probes: a scratch repo can no longer be prepared with `git add` inside the sandbox.
