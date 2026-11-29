@@ -275,12 +275,16 @@ const writeToGitFolder = [
   "config",
   "hooks",
   "refs/heads",
+  "refs/tags",
+  "refs/replace",
   "modules/*/refs/heads",
   "modules/*/config",
   "modules/*/config.lock",
   "modules/*/hooks",
   "modules/*/HEAD",
   "modules/*/HEAD.lock",
+  "packed-refs",
+  "packed-refs.lock",
 ].map((folder) => `/**/.git/${folder}`);
 
 export const denyWrite = unique([
