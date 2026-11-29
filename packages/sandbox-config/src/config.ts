@@ -40,6 +40,7 @@ export const buildConfig = () => ({
       allowedDomains,
       // allowedDomains: ["127.0.0.1", "localhost", "[::1]"],
       allowLocalBinding: true,
+      deniedDomains: ["github.com"],
       // allowMachLookup: ["*"],
       tlsTerminate: {},
     },
