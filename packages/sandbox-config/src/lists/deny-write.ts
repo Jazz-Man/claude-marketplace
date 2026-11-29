@@ -271,9 +271,16 @@ const memoryPaths = [
   ".claude/agent-memory-local",
 ];
 
-const writeToGitFolder = ["config", "hooks"].map(
-  (folder) => `/**/.git/${folder}`,
-);
+const writeToGitFolder = [
+  "config",
+  "hooks",
+  "index",
+  "index.lock",
+  "worktrees/*/index",
+  "worktrees/*/index.lock",
+  "modules/*/index",
+  "modules/*/index.lock",
+].map((folder) => `/**/.git/${folder}`);
 
 export const denyWrite = unique([
   ...keySuffixes.flatMap((suffix) => bothForms(`*.${suffix}`)),
