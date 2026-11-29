@@ -8,7 +8,6 @@ const gitWriteCommands = [
   "push",
   "pull",
   "fetch",
-  "branch -D",
   "hook",
   "init",
   "clone",

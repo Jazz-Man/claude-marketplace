@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T11:09:44Z
-updated_at: 2026-11-29T14:26:47Z
+updated_at: 2026-11-29T14:31:01Z
 ---
 
 Investigate which paths inside .git/ the git add command creates, rewrites or removes (persistent changes and transient lock/temp files), per add variant, so that add can be blocked through sandbox.filesystem.denyWrite alone. Scratch repo only; .git/config and .git/hooks are never written.
@@ -250,3 +250,13 @@ In this repository both branches are loose, so the `packed-refs` hole does not r
 Suggested entries: `/**/.git/refs/tags`, `/**/.git/packed-refs`, `/**/.git/packed-refs.lock`, `/**/.git/refs/replace`.
 
 Leftovers: `$TMPDIR/refs-fixture.nuWNH0`, `$TMPDIR/refs-fixture.LplEHv`.
+
+Retest under the owner's new entries `.git/refs/tags`, `.git/refs/replace`, `.git/packed-refs`, `.git/packed-refs.lock`:
+
+- Tags: `tag -d` of a loose and of a packed tag, `update-ref -d refs/tags/…` and creating a tag all fail on `refs/tags/<tag>.lock: Operation not permitted`.
+- `packed-refs`: truncating it, `sed -i`, and renaming a copy over it are refused; `git pack-refs --all` cannot create `packed-refs.lock`.
+- `git replace -d` fails on the lock under `refs/replace`; a new replacement goes through the same lock.
+- Branch deletion stays blocked, also for a branch that exists only in `packed-refs` (fresh-clone layout). Read-only commands work there.
+- Not denied: `refs/notes` (`git notes`).
+
+Leftovers: `$TMPDIR/refs-fixture.{LplEHv,LqLwUW,nuWNH0}`.
