@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T14:45:24Z
-updated_at: 2026-11-29T14:52:01Z
+updated_at: 2026-11-30T09:19:09Z
 ---
 
 permission-deny.ts feeds the sandbox denyWrite paths into Edit(...) rules unchanged. In user settings a Read or Edit rule anchors one leading slash at ~/.claude and a bare **/ at the working directory, so Edit(/etc) protects nothing and Edit(**/.git/config) only covers the current directory. Convert for Read and Edit rules: /x to //x, **/x to //**/x.
@@ -35,3 +35,5 @@ Follow-up: the owner added `Edit(//**/.git/**)`. Under it every Edit and Write u
 But Claude Code also enforces Edit deny paths inside the sandbox: the sandbox now refuses every write under `.git` (`.git/objects/zz-probe`, `.git/zz-probe`), and git's own writes fail: `git add`, `git restore <file>` and `git restore --staged` die with `Unable to create '.git/index.lock': Operation not permitted`. No sandbox entry covers `.git/index`; the blanket rule is the only one. So the blanket rule takes the revert commands away from agents again. The earlier statement that an Edit rule does not reach git itself was wrong.
 
 Recommendation: drop the blanket line and keep the 15 specific rules; a gate for the Edit and Write tools alone would need a PreToolUse hook on `Edit|Write`, which does not touch the sandbox.
+
+Follow-up, 2026-11-30: with `Edit(//**/.git/**)` live, `git restore README.md` (the agent's own probe line, plain form) died with `Unable to create '.git/index.lock': Operation not permitted`; the rule does reach git inside the sandbox. The owner then removed the rule and regenerated the settings (16 specific Edit rules for git paths remain). Retest: `git restore README.md` on a fresh probe line exits 0 and the file is clean again.

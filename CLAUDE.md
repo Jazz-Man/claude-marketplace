@@ -39,11 +39,28 @@ This file is development context for THIS repository, not user documentation.
   `claude plugin validate .` before claiming done; the wider battery for
   `hooks/`, `bin/`, and `packages/` (`plugins/sdd/helper-tests.sh`,
   `bun check --strict --all`) is pinned in `.claude/rules/tech.md`
-  §"Verify before claiming done".
+  §"Verify before claiming done". TypeScript changes also get
+  `biome check <changed files>`.
+
+## sandbox-config (`packages/sandbox-config`)
+
+Generates the user settings `~/.claude/settings.json`: permissions, sandbox
+lists and credential handling. One list file per settings key under
+`src/lists/`.
+
+- Only the human runs `bun run sandbox`; it rewrites the user settings. To
+  check a change without writing it:
+  `bun -e 'const { buildConfig } = await import("./packages/sandbox-config/src/config.ts"); console.log(JSON.stringify(buildConfig(), null, 2))'`
+- The path syntax differs by list. In `sandbox.filesystem.*` a leading `/` is
+  absolute. In `Read` and `Edit` rules a single `/` anchors at `~/.claude`
+  and a bare `**/` at the working directory, so those paths pass through
+  `toReadEditRulePath` and get a `//` prefix.
+- Edit deny rules hold inside the sandbox too. A rule over a path that git
+  itself writes, such as `.git/index`, breaks git commands there.
 
 ## Development workflow (this repo)
 
 - Work is tracked in beans (`.beans/`); before starting, check for an existing
-  bean, otherwise create one and keep its checklist current. Commit messages
-  include the bean file changes alongside code.
-- The human reviews and commits.
+  bean, otherwise create one.
+- The human reviews, commits, and includes the bean file changes in the
+  commit.
