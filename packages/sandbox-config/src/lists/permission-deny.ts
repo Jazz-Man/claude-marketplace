@@ -44,7 +44,7 @@ const ollamaModelCommands = [
 export const permissionDeny = unique([
   // ...pathsToRules(denyRead.map(toReadEditRulePath), "Read"),
   ...pathsToRules(denyWrite.map(toReadEditRulePath), "Edit"),
-  ...pathsToRules(["**/.git/**"].map(toReadEditRulePath), "Edit"),
+  // ...pathsToRules(["**/.git/**"].map(toReadEditRulePath), "Edit"),
   ...pathsToRules(gitWriteCommands, "Bash"),
   ...pathsToRules(disableCommands, "Bash"),
   ...pathsToRules(ollamaModelCommands, "Bash"),
