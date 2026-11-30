@@ -24,3 +24,16 @@ export type PromptHook = HookOf<"prompt">;
 export type AgentHook = HookOf<"agent">;
 
 export type SkillHooks = Partial<Record<HookEvent, HookMatcherGroup[]>>;
+
+export type SanboxConfig = NonNullable<Settings["sandbox"]>;
+export type SanboxCredentialsConfig = NonNullable<SanboxConfig["credentials"]>;
+
+export type SanboxCredentialsFileConfig = NonNullable<
+  SanboxCredentialsConfig["files"]
+>[number];
+
+export type SanboxCredentialsEnvVarsConfig = NonNullable<
+  SanboxCredentialsConfig["envVars"]
+>[number];
+
+export type PermissionsConfig = NonNullable<Settings["permissions"]>;
