@@ -1,10 +1,10 @@
 # Product — what sdd is and must stay
 
-sdd is a prompt-only Claude Code plugin for Kiro-style spec-driven development: discovery → requirements → design → tasks → implementation, run as fifteen skills invoked `/sdd:<name>`, with subagent-first execution and beans as the only tracker. This repository IS the plugin — no separate runtime, installer, build, or shipped artifact. Editing a skill text IS editing the product.
+sdd is a prompt-only Claude Code plugin for Kiro-style spec-driven development: discovery → requirements → design → tasks → implementation, run as fifteen skills invoked `/sdd:<name>`, with subagent-first execution and beans as the only tracker. This rule governs sdd (`plugins/sdd/`): the plugin IS the product — no separate runtime, installer, build, or shipped artifact. Editing a skill text IS editing the product. The repository around it is a local plugin marketplace — sibling plugins under `plugins/`, TypeScript sources under `packages/`. The root `CLAUDE.md` owns those layout facts.
 
 ## Honest scope
 
-A personal plugin written for one user's daily workflow. English-only, loaded locally with `claude --plugin-dir /path/to/cc-sdd`, no claim of general support or published availability (`.claude-plugin/marketplace.json` is manifest metadata that `claude plugin validate .` checks — not a publication claim). Scope honesty is a feature: do not add "for other users" abstractions, config knobs, or feature flags nobody asked for.
+A personal plugin written for one user's daily workflow. English-only, loaded locally: this checkout is registered as the `sdd-local` marketplace. No claim of general support or published availability (`.claude-plugin/marketplace.json` serves that local marketplace — not a publication claim). Scope honesty is a feature: do not add "for other users" abstractions, config knobs, or feature flags nobody asked for.
 
 ## Core capabilities
 
