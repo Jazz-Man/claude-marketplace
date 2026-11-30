@@ -31,13 +31,16 @@
     "packages/bin-builder": {
       "name": "@cc-sdd/bin-builder",
     },
-    "packages/cli-hook": {
-      "name": "@cc-sdd/sandbox-config",
-    },
     "packages/lsp-proxy": {
       "name": "@cc-sdd/lsp-proxy",
       "devDependencies": {
         "@cc-sdd/bin-builder": "workspace:*",
+      },
+    },
+    "packages/sandbox-config": {
+      "name": "@cc-sdd/sandbox-config",
+      "devDependencies": {
+        "@cc-sdd/agent-types": "workspace:*",
       },
     },
   },
@@ -94,7 +97,7 @@
 
     "@cc-sdd/lsp-proxy": ["@cc-sdd/lsp-proxy@workspace:packages/lsp-proxy"],
 
-    "@cc-sdd/sandbox-config": ["@cc-sdd/sandbox-config@workspace:packages/cli-hook"],
+    "@cc-sdd/sandbox-config": ["@cc-sdd/sandbox-config@workspace:packages/sandbox-config"],
 
     "@effect/platform-bun": ["@effect/platform-bun@4.1.0", "", { "dependencies": { "@effect/platform-node-shared": "^4.1.0" }, "peerDependencies": { "effect": "^4.1.0" } }, "sha512-ZgIV+tV2utcbiopbWSoJuGn3FZuyqhLWIYITFCR8vlwnKicO1q0WgP4BBjDUYUTMRPEU/N1+BcZourAgpiDI/w=="],
 

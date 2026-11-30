@@ -1,4 +1,7 @@
 {
+  "devDependencies": {
+    "@cc-sdd/agent-types": "workspace:*"
+  },
   "main": "src/settings.ts",
   "name": "@cc-sdd/sandbox-config",
   "private": true,
