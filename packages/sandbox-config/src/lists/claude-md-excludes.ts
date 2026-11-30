@@ -1,3 +1,5 @@
+import type { Settings } from "@cc-sdd/agent-types";
+
 import { dependencyMemoryFiles, unique } from "../utils.ts";
 
 const dependencyFolders = ["node_modules", "vendor", "Pods", ".venv", "venv"];
@@ -72,7 +74,7 @@ const dependencyMemoryDirs = [
   // "skills",
 ];
 
-export const claudeMdExcludes = unique(
+export const claudeMdExcludes: Settings["claudeMdExcludes"] = unique(
   dependencyMemoryFiles({
     cacheRoots: dependencyCacheRoots,
     dirs: dependencyMemoryDirs,

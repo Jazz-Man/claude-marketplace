@@ -1,18 +1,18 @@
-interface EnvVarEntry {
-  injectHosts?: readonly string[];
-  mode: "deny" | "mask";
-  name: string;
-}
+import type { SanboxCredentialsEnvVarsConfig } from "@cc-sdd/agent-types";
 
-const masked = (
-  names: readonly string[],
-  injectHosts: readonly string[],
-): EnvVarEntry[] => names.map((name) => ({ injectHosts, mode: "mask", name }));
+const masked = (names: string[], injectHosts: string[]) =>
+  names.map(
+    (name): SanboxCredentialsEnvVarsConfig => ({
+      injectHosts,
+      mode: "mask",
+      name,
+    }),
+  );
 
-const denied = (names: readonly string[]): EnvVarEntry[] =>
-  names.map((name) => ({ mode: "deny", name }));
+const denied = (names: string[]) =>
+  names.map((name): SanboxCredentialsEnvVarsConfig => ({ mode: "deny", name }));
 
-export const credentialEnvVars = [
+export const credentialEnvVars: SanboxCredentialsEnvVarsConfig[] = [
   ...masked(
     [
       "GITHUB_TOKEN",
@@ -56,9 +56,6 @@ export const credentialEnvVars = [
     "AWS_ACCESS_KEY_ID",
     "AWS_SECRET_ACCESS_KEY",
     "AWS_SESSION_TOKEN",
-    // "TWINE_PASSWORD",
-    // "PYPI_TOKEN",
-    "VAULT_TOKEN",
     "DOCKER_PASSWORD",
     "KUBECONFIG",
     "SSH_AUTH_SOCK",
