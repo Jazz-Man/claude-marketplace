@@ -11,11 +11,6 @@
       "source": "./plugins/sdd"
     },
     {
-      "description": "Rust LSP via lspmux so Claude Code and Zed share one rust-analyzer instance",
-      "name": "rust-lspmux-lsp",
-      "source": "./plugins/rust-lspmux-lsp"
-    },
-    {
       "description": "One registered LSP for Claude Code that fans out to multiple downstream stdio LSP servers (vtsls + biome by default) and merges their results",
       "name": "lsp-proxy",
       "source": "./plugins/lsp-proxy"
