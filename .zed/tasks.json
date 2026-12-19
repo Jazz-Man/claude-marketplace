@@ -1,7 +1,13 @@
 [
   {
     "allow_concurrent_runs": false,
-    "args": ["--dangerously-skip-permissions", "--resume", "cc-sdd"],
+    "args": [
+      "--dangerously-skip-permissions",
+      "--resume",
+      "cc-sdd",
+      "--allowed-tools",
+      "Grep,Glob"
+    ],
     "command": "claude",
     "hide": "never",
     "label": "claude-code-ide",

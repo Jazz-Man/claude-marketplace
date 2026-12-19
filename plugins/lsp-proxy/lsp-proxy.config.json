@@ -18,8 +18,13 @@
       "settings": {}
     },
     {
-      "args": ["lsp-proxy"],
-      "command": "/opt/homebrew/bin/biome",
+      "args": [
+        "client",
+        "--server-path",
+        "/opt/homebrew/bin/biome",
+        "lsp-proxy"
+      ],
+      "command": "/opt/homebrew/bin/lspmux",
       "configFiles": ["biome.json", "biome.jsonc"],
       "extensionToLanguage": {
         ".cjs": "javascript",
@@ -38,8 +43,8 @@
       "settings": {}
     },
     {
-      "args": ["--lsp"],
-      "command": "/opt/homebrew/bin/jscpd",
+      "args": ["client", "--server-path", "/opt/homebrew/bin/jscpd", "--lsp"],
+      "command": "/opt/homebrew/bin/lspmux",
       "configFiles": [".jscpd.json"],
       "extensionToLanguage": {
         ".abap": "abap",
@@ -187,8 +192,8 @@
       "settings": {}
     },
     {
-      "args": [],
-      "command": "/opt/homebrew/bin/zls",
+      "args": ["client", "--server-path", "/opt/homebrew/bin/zls"],
+      "command": "/opt/homebrew/bin/lspmux",
       "configFiles": ["build.zig", "build.zig.zon"],
       "extensionToLanguage": {
         ".zig": "zig",
@@ -199,6 +204,107 @@
       },
       "name": "zls",
       "settings": {}
+    },
+    {
+      "args": ["client"],
+      "command": "/opt/homebrew/bin/lspmux",
+      "extensionToLanguage": { ".rs": "rust" },
+      "initializationOptions": {
+        "cargo": {
+          "autoreload": true,
+          "buildScripts": { "enable": true },
+          "extraArgs": ["--keep-going"]
+        },
+        "check": {
+          "command": "clippy",
+          "extraArgs": ["--keep-going", "--no-deps"],
+          "workspace": true
+        },
+        "checkOnSave": true,
+        "completion": {
+          "addColonsToModule": true,
+          "addSemicolonToUnit": true,
+          "autoAwait": {
+            "enable": true
+          },
+          "autoIter": { "enable": true },
+          "autoimport": { "enable": true },
+          "autoself": { "enable": true },
+          "callable": { "snippets": "fill_arguments" },
+          "fullFunctionSignatures": {
+            "enable": true
+          },
+          "postfix": { "enable": true },
+          "privateEditable": { "enable": true }
+        },
+        "diagnostics": {
+          "enable": true,
+          "experimental": {
+            "enable": true
+          },
+          "styleLints": { "enable": true }
+        },
+        "files": {
+          "watcher": "client"
+        },
+        "hover": {
+          "actions": {
+            "debug": { "enable": true },
+            "enable": true,
+            "gotoTypeDef": { "enable": true },
+            "implementations": { "enable": true },
+            "references": { "enable": true },
+            "run": { "enable": true },
+            "updateTest": { "enable": true }
+          },
+          "documentation": { "enable": true, "keywords": { "enable": true } },
+          "dropGlue": { "enable": true },
+          "links": { "enable": true }
+        },
+        "imports": {
+          "granularity": { "enforce": true, "group": "crate" },
+          "group": { "enable": true },
+          "merge": { "glob": true },
+          "prefix": "crate"
+        },
+        "inlayHints": {
+          "bindingModeHints": { "enable": true },
+          "chainingHints": { "enable": true },
+          "closureCaptureHints": { "enable": true },
+          "genericParameterHints": {
+            "lifetime": { "enable": true },
+            "type": { "enable": true }
+          },
+          "implicitDrops": { "enable": true },
+          "implicitSizedBoundHints": { "enable": true },
+          "lifetimeElisionHints": { "useParameterNames": true },
+          "parameterHints": {
+            "enable": true,
+            "missingArguments": { "enable": true }
+          },
+          "rangeExclusiveHints": { "enable": true }
+        },
+        "lens": {
+          "enable": true,
+          "implementations": { "enable": true },
+          "location": "above_name",
+          "references": {
+            "adt": { "enable": true },
+            "enumVariant": { "enable": true },
+            "method": { "enable": true },
+            "trait": { "enable": true }
+          },
+          "run": { "enable": true },
+          "updateTest": { "enable": true }
+        },
+        "procMacro": {
+          "enable": true,
+          "processes": 4
+        }
+      },
+      "maxRestarts": 3,
+      "name": "rust",
+      "transport": "stdio"
     }
   ]
 }
